@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "status": "implementation-in-progress",
+  "date": "2026-10-04",
+  "epic": "pm-6cc",
+  "sourcePlan": "docs/INK-WORKBENCH-PLAN.md",
+  "contracts": "docs/INK-WORKBENCH-CONTRACTS.md",
+  "tasks": [
+    {
+      "key": "U01",
+      "title": "Extract shared typed intent, planning and presentation services",
+      "beadId": "pm-6cc.1",
+      "status": "closed",
+      "priority": 1,
+      "markdown": "docs/ink-tasks/U01.md",
+      "dependencies": ["pm-2c4.1", "pm-xj6.2", "pm-xj6.5"],
+      "unblocks": "U02, U03, U05 and all later UI integrations",
+      "blockerBeadIds": ["pm-2c4.1", "pm-xj6.2", "pm-xj6.5"]
+    },
+    {
+      "key": "U02",
+      "title": "Add typed operation events, centralized cancellation and owned journals",
+      "beadId": "pm-6cc.2",
+      "status": "closed",
+      "priority": 1,
+      "markdown": "docs/ink-tasks/U02.md",
+      "dependencies": ["U01", "pm-2c4.3", "pm-2c4.8"],
+      "unblocks": "U06, U07, U08 and U10",
+      "blockerBeadIds": ["pm-6cc.1", "pm-2c4.3", "pm-2c4.8"]
+    },
+    {
+      "key": "U03",
+      "title": "Build the reducer-driven Ink shell with stable focus and responsive modes",
+      "beadId": "pm-6cc.3",
+      "status": "closed",
+      "priority": 1,
+      "markdown": "docs/ink-tasks/U03.md",
+      "dependencies": ["U01"],
+      "unblocks": "U04, U05, U06, U09, U10 and U11",
+      "blockerBeadIds": ["pm-6cc.1"]
+    },
+    {
+      "key": "U04",
+      "title": "Expose advanced requirements, feature dependencies and editable setup inputs",
+      "beadId": "pm-6cc.4",
+      "status": "closed",
+      "priority": 1,
+      "markdown": "docs/ink-tasks/U04.md",
+      "dependencies": ["U01", "U03"],
+      "unblocks": "U06 and U11",
+      "blockerBeadIds": ["pm-6cc.1", "pm-6cc.3"]
+    },
+    {
+      "key": "U05",
+      "title": "Add selectable alternatives and scoped recipe/evidence detail",
+      "beadId": "pm-6cc.5",
+      "status": "closed",
+      "priority": 1,
+      "markdown": "docs/ink-tasks/U05.md",
+      "dependencies": ["U01", "U03"],
+      "unblocks": "U06, U09, U10 and U11",
+      "blockerBeadIds": ["pm-6cc.1", "pm-6cc.3"]
+    },
+    {
+      "key": "U06",
+      "title": "Resolve asynchronously and review the exact frozen plan before creation",
+      "beadId": "pm-6cc.6",
+      "status": "closed",
+      "priority": 1,
+      "markdown": "docs/ink-tasks/U06.md",
+      "dependencies": ["U02", "U04", "U05"],
+      "unblocks": "U07, U09 and U11",
+      "blockerBeadIds": ["pm-6cc.2", "pm-6cc.4", "pm-6cc.5"]
+    },
+    {
+      "key": "U07",
+      "title": "Show observed execution progress, safe logs, cancellation and accurate results",
+      "beadId": "pm-6cc.7",
+      "status": "closed",
+      "priority": 1,
+      "markdown": "docs/ink-tasks/U07.md",
+      "dependencies": ["U02", "U06"],
+      "unblocks": "U08 and U11",
+      "blockerBeadIds": ["pm-6cc.2", "pm-6cc.6"]
+    },
+    {
+      "key": "U08",
+      "title": "Inspect operation history and conservatively retry completed projects",
+      "beadId": "pm-6cc.8",
+      "status": "closed",
+      "priority": 2,
+      "markdown": "docs/ink-tasks/U08.md",
+      "dependencies": ["U02", "U07"],
+      "unblocks": "U11 and U12",
+      "blockerBeadIds": ["pm-6cc.2", "pm-6cc.7"]
+    },
+    {
+      "key": "U09",
+      "title": "Add read-only diagnostics, cache and artifact inspection views",
+      "beadId": "pm-6cc.9",
+      "status": "closed",
+      "priority": 2,
+      "markdown": "docs/ink-tasks/U09.md",
+      "dependencies": ["U03", "U05", "U06"],
+      "unblocks": "U11 and U12",
+      "blockerBeadIds": ["pm-6cc.3", "pm-6cc.5", "pm-6cc.6"]
+    },
+    {
+      "key": "U10",
+      "title": "Expose guarded managed-upgrade reviews and apply progress in Ink",
+      "beadId": "pm-6cc.10",
+      "status": "closed",
+      "priority": 2,
+      "markdown": "docs/ink-tasks/U10.md",
+      "dependencies": ["U02", "U03", "U05"],
+      "unblocks": "U11 and U12",
+      "blockerBeadIds": ["pm-6cc.2", "pm-6cc.3", "pm-6cc.5"]
+    },
+    {
+      "key": "U11",
+      "title": "Verify real terminal behavior, interruption and platform boundaries",
+      "beadId": "pm-6cc.11",
+      "status": "open",
+      "priority": 1,
+      "markdown": "docs/ink-tasks/U11.md",
+      "dependencies": ["U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10"],
+      "unblocks": "U12 and release acceptance",
+      "blockerBeadIds": [
+        "pm-6cc.3",
+        "pm-6cc.4",
+        "pm-6cc.5",
+        "pm-6cc.6",
+        "pm-6cc.7",
+        "pm-6cc.8",
+        "pm-6cc.9",
+        "pm-6cc.10"
+      ]
+    },
+    {
+      "key": "U12",
+      "title": "Package and document the completed workbench with honest release evidence",
+      "beadId": "pm-6cc.12",
+      "status": "open",
+      "priority": 1,
+      "markdown": "docs/ink-tasks/U12.md",
+      "dependencies": [
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U11"
+      ],
+      "unblocks": "Workbench epic completion and maintainers",
+      "blockerBeadIds": [
+        "pm-6cc.1",
+        "pm-6cc.2",
+        "pm-6cc.3",
+        "pm-6cc.4",
+        "pm-6cc.5",
+        "pm-6cc.6",
+        "pm-6cc.7",
+        "pm-6cc.8",
+        "pm-6cc.9",
+        "pm-6cc.10",
+        "pm-6cc.11"
+      ]
+    }
+  ],
+  "relatedExistingIssues": {
+    "U05": ["pm-xj6.14", "pm-xj6.13"],
+    "U09": ["pm-xj6.1", "pm-2c4.9"],
+    "U10": ["pm-xj6.10"],
+    "U12": ["pm-xj6.15", "pm-xj6.16"]
+  },
+  "reviewRounds": 4,
+  "firstReadyTask": "pm-6cc.1",
+  "implementationStatus": "not-started"
+}

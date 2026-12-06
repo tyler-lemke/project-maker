@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "recipe": "web-modular",
+  "files": [
+    {
+      "path": "docs/TEAM.md",
+      "content": "# {{projectTitle}} team conventions\n\nPackage: {{projectName}}.\n\nKeep domain rules in shared/, transport in server/modules/, and persistence behind the repository interface.\n\nBefore shipping: run npm run check, verify database backup and restore, and add the product's account boundaries.\n"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "durable-api",
+  "app": "api",
+  "dataGB": 50,
+  "users": 10000,
+  "lifetimeMonths": 120,
+  "quality": 90,
+  "teamSize": 4,
+  "architecture": "auto",
+  "cloud": "managed"
+}

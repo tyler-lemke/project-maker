@@ -1,0 +1,133 @@
+{
+  "generatorVersion": "0.2.0",
+  "cases": [
+    {
+      "id": "web-weekend",
+      "directory": "/Users/tyler/Documents/GitHub/project-maker/.verification/web-weekend-muur14tm",
+      "recipe": "web-thin",
+      "storage": "sqlite",
+      "generated": "passed",
+      "installed": "passed",
+      "typechecked": "passed",
+      "tested": "passed",
+      "built": "passed",
+      "runtime": "real SQLite persistence and HTTP injection passed; TCP/browser runtime unverified"
+    },
+    {
+      "id": "web-modular",
+      "directory": "/Users/tyler/Documents/GitHub/project-maker/.verification/web-modular-muur1esn",
+      "recipe": "web-modular",
+      "storage": "postgres",
+      "generated": "passed",
+      "installed": "passed",
+      "typechecked": "passed",
+      "tested": "passed",
+      "built": "passed",
+      "runtime": "real SQLite persistence and HTTP injection passed; live PostgreSQL, TCP and browser runtime unverified"
+    },
+    {
+      "id": "web-services",
+      "directory": "/Users/tyler/Documents/GitHub/project-maker/.verification/web-services-muur1qo9",
+      "recipe": "web-services",
+      "storage": "postgres",
+      "generated": "passed",
+      "installed": "passed",
+      "typechecked": "passed",
+      "tested": "passed",
+      "built": "passed",
+      "runtime": "real SQLite persistence and HTTP injection passed; live PostgreSQL, TCP and browser runtime unverified"
+    },
+    {
+      "id": "api-thin",
+      "directory": "/Users/tyler/Documents/GitHub/project-maker/.verification/api-thin-muur1zjd",
+      "recipe": "api-thin",
+      "storage": "sqlite",
+      "generated": "passed",
+      "installed": "passed",
+      "typechecked": "passed",
+      "tested": "passed",
+      "built": "passed",
+      "runtime": "real SQLite persistence and HTTP injection passed; TCP/browser runtime unverified"
+    },
+    {
+      "id": "api-thin-postgres",
+      "directory": "/Users/tyler/Documents/GitHub/project-maker/.verification/api-thin-postgres-muur26lb",
+      "recipe": "api-thin",
+      "storage": "postgres",
+      "generated": "passed",
+      "installed": "passed",
+      "typechecked": "passed",
+      "tested": "passed",
+      "built": "passed",
+      "runtime": "real SQLite persistence and HTTP injection passed; live PostgreSQL, TCP and browser runtime unverified"
+    },
+    {
+      "id": "api-modular",
+      "directory": "/Users/tyler/Documents/GitHub/project-maker/.verification/api-modular-muur2f45",
+      "recipe": "api-modular",
+      "storage": "sqlite",
+      "generated": "passed",
+      "installed": "passed",
+      "typechecked": "passed",
+      "tested": "passed",
+      "built": "passed",
+      "runtime": "real SQLite persistence and HTTP injection passed; TCP/browser runtime unverified"
+    },
+    {
+      "id": "api-services",
+      "directory": "/Users/tyler/Documents/GitHub/project-maker/.verification/api-services-muur2mcp",
+      "recipe": "api-services",
+      "storage": "sqlite",
+      "generated": "passed",
+      "installed": "passed",
+      "typechecked": "passed",
+      "tested": "passed",
+      "built": "passed",
+      "runtime": "real SQLite persistence and HTTP injection passed; TCP/browser runtime unverified"
+    },
+    {
+      "id": "static-rigorous",
+      "directory": "/Users/tyler/Documents/GitHub/project-maker/.verification/static-rigorous-muur3062",
+      "recipe": "static-react",
+      "storage": "browser",
+      "generated": "passed",
+      "installed": "passed",
+      "typechecked": "passed",
+      "tested": "passed",
+      "built": "passed",
+      "runtime": "domain tests and build passed; browser persistence/reload unverified"
+    },
+    {
+      "id": "mobile-expo",
+      "directory": "/Users/tyler/Documents/GitHub/project-maker/.verification/mobile-expo-muur8lkz",
+      "recipe": "mobile-expo",
+      "storage": "device",
+      "generated": "passed",
+      "installed": "passed",
+      "typechecked": "passed",
+      "tested": "passed",
+      "built": "passed",
+      "runtime": "web export passed; native-device and browser persistence runtime unverified"
+    },
+    {
+      "id": "cli-rigorous",
+      "directory": "/Users/tyler/Documents/GitHub/project-maker/.verification/cli-rigorous-muur3scl",
+      "recipe": "cli-typescript",
+      "storage": "file",
+      "generated": "passed",
+      "installed": "passed",
+      "typechecked": "passed",
+      "tested": "passed",
+      "built": "passed",
+      "runtime": "real file-store tests passed; executable subprocess smoke available in verify:package"
+    }
+  ],
+  "limits": [
+    "Live PostgreSQL",
+    "Browser CRUD/reload",
+    "Native device execution",
+    "Expo upstream creator/template",
+    "Next/auth dependency and runtime execution",
+    "Docker/cloud execution"
+  ]
+}

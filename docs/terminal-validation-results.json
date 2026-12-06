@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 1,
+  "kind": "terminal-validation",
+  "date": "2026-10-10T21:30:25.117Z",
+  "host": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "release": "25.5.0",
+    "node": "v24.10.0",
+    "npm": "11.6.0",
+    "python3": "Python 3.9.6",
+    "ptyBackend": "posix-pty (python3 stdlib bridge)",
+    "nodePty": "unavailable: node-pty is not installed or its native addon did not load: Cannot find module 'node-pty'",
+    "screenModel": "built-in minimal VT model (scripts/terminal-tests/lib/screen.ts)"
+  },
+  "summary": {
+    "passed": 15,
+    "failed": 0,
+    "unavailable": 2
+  },
+  "platforms": [
+    {
+      "cell": "darwin-arm64",
+      "status": "partial",
+      "note": "Ran on this host."
+    },
+    {
+      "cell": "linux",
+      "status": "unavailable",
+      "note": "No such environment was available to run on; this platform is unverified."
+    },
+    {
+      "cell": "win32",
+      "status": "unavailable",
+      "note": "No such environment was available to run on; this platform is unverified."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shape-default-sizes",
+      "title": "Default Shape renders, fits and cancels cleanly at 120x40, 80x24 and 60x24",
+      "status": "passed",
+      "durationMs": 3320,
+      "observations": [
+        "terminal modes restored (canonical, echo, signals on)",
+        "120x40: fits, cancel exit 130, nothing created",
+        "terminal modes restored (canonical, echo, signals on)",
+        "80x24: fits, cancel exit 130, nothing created",
+        "terminal modes restored (canonical, echo, signals on)",
+        "60x24: fits, cancel exit 130, nothing created"
+      ],
+      "actions": ["type \"q\"", "type \"q\"", "type \"q\""],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "shape-exact-edit-with-q",
+      "title": "Exact name and slider edits accept the letter q and digits; q elsewhere cancels",
+      "status": "passed",
+      "durationMs": 1668,
+      "observations": [
+        "typing q in the name did not quit; Esc restored; 250 GB committed exactly",
+        "terminal modes restored (canonical, echo, signals on)"
+      ],
+      "actions": [
+        "press up",
+        "type \"qapp\"",
+        "press esc",
+        "press down",
+        "press down",
+        "type \"250\"",
+        "press enter",
+        "type \"q\""
+      ],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "advanced-features-policy-floor",
+      "title": "Advanced requirements, a feature toggle and a policy quality floor",
+      "status": "passed",
+      "durationMs": 2209,
+      "observations": [
+        "policy floor shown beside the unchanged request (65 → 90); a feature selected",
+        "terminal modes restored (canonical, echo, signals on)"
+      ],
+      "actions": [
+        "type \"]\"",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "type \" \"",
+        "type \"q\""
+      ],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "compare-recipe-detail-sizes",
+      "title": "Compare/select/Back and recipe evidence at 120x40, 80x24 and 60x24",
+      "status": "passed",
+      "durationMs": 6140,
+      "observations": [
+        "terminal modes restored (canonical, echo, signals on)",
+        "120x40: compare select/back and recipe evidence fit",
+        "terminal modes restored (canonical, echo, signals on)",
+        "80x24: compare select/back and recipe evidence fit",
+        "terminal modes restored (canonical, echo, signals on)",
+        "60x24: compare select/back and recipe evidence fit"
+      ],
+      "actions": [
+        "type \"]\"",
+        "type \"]\"",
+        "type \"]\"",
+        "press down",
+        "press enter",
+        "press esc",
+        "type \"]\"",
+        "type \"]\"",
+        "press down",
+        "press enter",
+        "type \"q\"",
+        "type \"]\"",
+        "type \"]\"",
+        "type \"]\"",
+        "press down",
+        "press enter",
+        "press esc",
+        "type \"]\"",
+        "type \"]\"",
+        "press down",
+        "press enter",
+        "type \"q\"",
+        "type \"]\"",
+        "type \"]\"",
+        "type \"]\"",
+        "press down",
+        "press enter",
+        "press esc",
+        "type \"]\"",
+        "type \"]\"",
+        "press down",
+        "press enter",
+        "type \"q\""
+      ],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "resize-while-editing",
+      "title": "Resizing rows only, columns only and below the minimum keeps an open edit",
+      "status": "passed",
+      "durationMs": 1782,
+      "observations": [
+        "rows-only, columns-only and below-minimum resizes kept the open edit",
+        "terminal modes restored (canonical, echo, signals on)"
+      ],
+      "actions": [
+        "press up",
+        "type \"ab\"",
+        "resize 100x20",
+        "resize 70x20",
+        "resize 50x14",
+        "resize 100x30",
+        "press esc",
+        "press down",
+        "type \"q\""
+      ],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "repeated-enter-one-operation",
+      "title": "Repeated Enter cannot skip the resolved review or start two operations",
+      "status": "passed",
+      "durationMs": 4036,
+      "observations": [
+        "two seconds of held Enter never skipped review; ten Enters on Create started exactly one operation",
+        "terminal modes restored (canonical, echo, signals on)"
+      ],
+      "actions": [
+        "press p (review)",
+        "mash enter for 2000 ms",
+        "press down",
+        "press down",
+        "press down",
+        "burst enter x10",
+        "press enter"
+      ],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "source-only-generation",
+      "title": "Built-in source-only generation through the interface runs no npm",
+      "status": "passed",
+      "durationMs": 1795,
+      "observations": [
+        "no npm call, no node_modules, no lock, no managed state; manifest present",
+        "terminal modes restored (canonical, echo, signals on)"
+      ],
+      "actions": [
+        "press p (review)",
+        "press down",
+        "press down",
+        "press down",
+        "press enter",
+        "press enter"
+      ],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "handled-error-cleanup",
+      "title": "A handled error (existing destination) leaves the terminal restored",
+      "status": "passed",
+      "durationMs": 1104,
+      "observations": [
+        "terminal modes restored (canonical, echo, signals on)",
+        "TARGET_EXISTS shown; the existing folder is untouched; terminal restored"
+      ],
+      "actions": ["type \"p\"", "type \"q\""],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "cancel-signals-descendants",
+      "title": "Ctrl+C, SIGTERM and repeated Ctrl+C stop owned child work and its descendants",
+      "status": "passed",
+      "durationMs": 6367,
+      "observations": [
+        "resized to 80x24, 60x18 and back while an install ran; the frame fit each time",
+        "terminal modes restored (canonical, echo, signals on)",
+        "ctrl-c: children 57711/57712 gone, source kept, exit 130, terminal restored",
+        "terminal modes restored (canonical, echo, signals on)",
+        "sigterm: children 57812/57816 gone, source kept, exit 130, terminal restored",
+        "terminal modes restored (canonical, echo, signals on)",
+        "repeated-ctrl-c: children 57851/57852 gone, source kept, exit 130, terminal restored"
+      ],
+      "actions": [
+        "press p (review)",
+        "press down",
+        "press down",
+        "press down",
+        "press enter",
+        "resize 80x24",
+        "resize 60x18",
+        "resize 120x40",
+        "Ctrl+C",
+        "press enter",
+        "press p (review)",
+        "press down",
+        "press down",
+        "press down",
+        "press enter",
+        "signal SIGTERM",
+        "press enter",
+        "press p (review)",
+        "press down",
+        "press down",
+        "press down",
+        "press enter",
+        "Ctrl+C",
+        "Ctrl+C",
+        "Ctrl+C",
+        "press enter"
+      ],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "noisy-output-bounds",
+      "title": "Noisy output with split UTF-8 and control sequences stays bounded and sanitized",
+      "status": "passed",
+      "durationMs": 2496,
+      "observations": [
+        "log 1104442 bytes (≤ 8 MiB), warnings: 37565 output lines were not persisted under load. | 1 overlong output lines were dropped.",
+        "terminal modes restored (canonical, echo, signals on)"
+      ],
+      "actions": [
+        "press p (review)",
+        "press down",
+        "press down",
+        "press down",
+        "press enter",
+        "press enter"
+      ],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "secret-redaction-in-output",
+      "title": "A supplied verification secret never reaches the screen, log, events or result",
+      "status": "passed",
+      "durationMs": 2459,
+      "observations": [
+        "a secret split across output chunks was redacted on screen and in every record of the run",
+        "terminal modes restored (canonical, echo, signals on)"
+      ],
+      "actions": [
+        "press p (review)",
+        "press down",
+        "press down",
+        "press down",
+        "press enter",
+        "press enter"
+      ],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "sigkill-reconciliation",
+      "title": "SIGKILL during an install leaves a conservative record: inspect, refuse, release with proof, retry",
+      "status": "passed",
+      "durationMs": 4838,
+      "observations": [
+        "incomplete run reported; lock blocked retry; release needed --yes and owner proof; retry then succeeded under a new run"
+      ],
+      "actions": [
+        "press p (review)",
+        "press down",
+        "press down",
+        "press down",
+        "press enter",
+        "signal SIGKILL"
+      ],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "history-edit-and-retry",
+      "title": "Run history shows retry eligibility; an edited source refuses retry; restoring it allows a valid retry",
+      "status": "passed",
+      "durationMs": 5165,
+      "observations": [
+        "history shows the source-only run as retryable",
+        "terminal modes restored (canonical, echo, signals on)",
+        "edit refused (SOURCE_CHANGED); after restoring the bytes the retry ran only install"
+      ],
+      "actions": [
+        "type \"]\"",
+        "type \"]\"",
+        "type \"]\"",
+        "type \"]\"",
+        "type \"]\"",
+        "press down",
+        "press down",
+        "press enter",
+        "press down",
+        "press enter",
+        "press enter",
+        "press enter",
+        "type \"q\""
+      ],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "inspect-diagnose-collisions-upgrade-refusal",
+      "title": "Diagnose repairs nothing, export/replay refuse collisions, and a conflicted upgrade cannot be applied",
+      "status": "passed",
+      "durationMs": 10094,
+      "observations": [
+        "diagnose reported tools and native execution not performed; no file or npm change",
+        "export and replay each refused an existing destination in review; nothing was written",
+        "the conflicted upgrade review showed Apply unavailable; the project is untouched",
+        "terminal modes restored (canonical, echo, signals on)"
+      ],
+      "actions": [
+        "type \"]\"",
+        "type \"]\"",
+        "type \"]\"",
+        "type \"]\"",
+        "type \"]\"",
+        "press enter",
+        "press down",
+        "press enter",
+        "press down",
+        "press down",
+        "press down",
+        "press enter",
+        "press down",
+        "press down",
+        "type \"/var/fol\"",
+        "type \"ders/1y/\"",
+        "type \"jzr_ywfx\"",
+        "type \"101cy04l\"",
+        "type \"_ql19s60\"",
+        "type \"0000gp/T\"",
+        "type \"/pm-term\"",
+        "type \"inal-klD\"",
+        "type \"XZt/insp\"",
+        "type \"ect-eRvL\"",
+        "type \"RV/out/d\"",
+        "type \"emo\"",
+        "press enter",
+        "press enter",
+        "press enter",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "type \"/var/fol\"",
+        "type \"ders/1y/\"",
+        "type \"jzr_ywfx\"",
+        "type \"101cy04l\"",
+        "type \"_ql19s60\"",
+        "type \"0000gp/T\"",
+        "type \"/pm-term\"",
+        "type \"inal-klD\"",
+        "type \"XZt/insp\"",
+        "type \"ect-eRvL\"",
+        "type \"RV/out\"",
+        "press enter",
+        "press down",
+        "press enter",
+        "press enter",
+        "press down",
+        "press enter",
+        "press down",
+        "press down",
+        "press enter",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "press down",
+        "type \"/private\"",
+        "type \"/var/fol\"",
+        "type \"ders/1y/\"",
+        "type \"jzr_ywfx\"",
+        "type \"101cy04l\"",
+        "type \"_ql19s60\"",
+        "type \"0000gp/T\"",
+        "type \"/pm-term\"",
+        "type \"inal-klD\"",
+        "type \"XZt/insp\"",
+        "type \"ect-eRvL\"",
+        "type \"RV/upgra\"",
+        "type \"de root/\"",
+        "type \"my-app\"",
+        "press enter"
+      ],
+      "backend": "posix-pty (python3 stdlib bridge)"
+    },
+    {
+      "id": "non-tty-json-discipline",
+      "title": "Without a terminal, JSON commands print one clean document and Ink mode conflicts are refused",
+      "status": "passed",
+      "durationMs": 3156,
+      "observations": [
+        "recommend: one JSON document, no ANSI, empty stderr",
+        "doctor: one JSON document, no ANSI, empty stderr",
+        "cache list: one JSON document, no ANSI, empty stderr",
+        "runs list: one JSON document, no ANSI, empty stderr",
+        "new --ui ink --json refused with UI_MODE_CONFLICT (exit 2)"
+      ],
+      "actions": []
+    },
+    {
+      "id": "install-verify-real-npm",
+      "title": "Opted-in install and checks through the interface with the real npm",
+      "status": "unavailable",
+      "durationMs": 30011,
+      "observations": [],
+      "actions": [],
+      "reason": "The npm registry was not reachable from this host, so a real install cannot be observed."
+    },
+    {
+      "id": "vite-creator-pipeline",
+      "title": "The official Vite creator pipeline runs through the interface when the registry is reachable",
+      "status": "unavailable",
+      "durationMs": 30011,
+      "observations": [],
+      "actions": [],
+      "reason": "The npm registry was not reachable from this host, so a real install cannot be observed."
+    }
+  ]
+}

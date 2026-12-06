@@ -1,0 +1,122 @@
+[
+  {
+    "id": "web-weekend",
+    "directory": ".verification/web-weekend-mut0uzob",
+    "recipe": "web-thin",
+    "storage": "sqlite",
+    "generated": "passed",
+    "installed": "passed",
+    "typechecked": "passed",
+    "tested": "passed",
+    "built": "passed",
+    "runtime": "real SQLite persistence and HTTP injection passed; TCP/browser runtime unverified"
+  },
+  {
+    "id": "web-modular",
+    "directory": ".verification/web-modular-mut0v9yl",
+    "recipe": "web-modular",
+    "storage": "postgres",
+    "generated": "passed",
+    "installed": "passed",
+    "typechecked": "passed",
+    "tested": "passed",
+    "built": "passed",
+    "runtime": "real SQLite persistence and HTTP injection passed; live PostgreSQL, TCP and browser runtime unverified"
+  },
+  {
+    "id": "web-services",
+    "directory": ".verification/web-services-mut0vl28",
+    "recipe": "web-services",
+    "storage": "postgres",
+    "generated": "passed",
+    "installed": "passed",
+    "typechecked": "passed",
+    "tested": "passed",
+    "built": "passed",
+    "runtime": "real SQLite persistence and HTTP injection passed; live PostgreSQL, TCP and browser runtime unverified"
+  },
+  {
+    "id": "api-thin",
+    "directory": ".verification/api-thin-mut0vvc8",
+    "recipe": "api-thin",
+    "storage": "sqlite",
+    "generated": "passed",
+    "installed": "passed",
+    "typechecked": "passed",
+    "tested": "passed",
+    "built": "passed",
+    "runtime": "real SQLite persistence and HTTP injection passed; TCP/browser runtime unverified"
+  },
+  {
+    "id": "api-modular",
+    "directory": ".verification/api-modular-mut0w5rp",
+    "recipe": "api-modular",
+    "storage": "sqlite",
+    "generated": "passed",
+    "installed": "passed",
+    "typechecked": "passed",
+    "tested": "passed",
+    "built": "passed",
+    "runtime": "real SQLite persistence and HTTP injection passed; TCP/browser runtime unverified"
+  },
+  {
+    "id": "api-services",
+    "directory": ".verification/api-services-mut0wfla",
+    "recipe": "api-services",
+    "storage": "sqlite",
+    "generated": "passed",
+    "installed": "passed",
+    "typechecked": "passed",
+    "tested": "passed",
+    "built": "passed",
+    "runtime": "real SQLite persistence and HTTP injection passed; TCP/browser runtime unverified"
+  },
+  {
+    "id": "static-rigorous",
+    "directory": ".verification/static-rigorous-mut0x0xp",
+    "recipe": "static-react",
+    "storage": "browser",
+    "generated": "passed",
+    "installed": "passed",
+    "typechecked": "passed",
+    "tested": "passed",
+    "built": "passed",
+    "runtime": "domain tests and build passed; browser persistence/reload unverified"
+  },
+  {
+    "id": "mobile-expo",
+    "directory": ".verification/mobile-expo-mut0xrcl",
+    "recipe": "mobile-expo",
+    "storage": "device",
+    "generated": "passed",
+    "installed": "passed",
+    "typechecked": "passed",
+    "tested": "passed",
+    "built": "passed",
+    "runtime": "web export passed; native-device and browser persistence runtime unverified"
+  },
+  {
+    "id": "cli-rigorous",
+    "directory": ".verification/cli-rigorous-mut0y6xw",
+    "recipe": "cli-typescript",
+    "storage": "file",
+    "generated": "passed",
+    "installed": "passed",
+    "typechecked": "passed",
+    "tested": "passed",
+    "built": "passed",
+    "runtime": "real file-store tests passed; customized compiled CLI subprocess CRUD passed in package verification"
+  },
+  {
+    "id": "api-thin-postgres",
+    "directory": ".verification/api-thin-postgres-mut1rbh5",
+    "recipe": "api-thin",
+    "storage": "postgres",
+    "generated": "passed",
+    "installed": "passed",
+    "typechecked": "passed",
+    "tested": "passed",
+    "built": "passed",
+    "runtime": "real SQLite persistence and HTTP injection passed; live PostgreSQL, TCP and browser runtime unverified"
+  }
+]

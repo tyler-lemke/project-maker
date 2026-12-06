@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.verification/
+*.tgz
+.DS_Store
+.env
+.env.*
+!.env.example
+.beads/*.db*
+.beads/*.lock
+.claude/settings.local.json
+my-app/
+*.log
+.claude/*.lock
+research/

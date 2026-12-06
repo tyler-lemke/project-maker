@@ -1,0 +1,11 @@
+{
+  "name": "weekend-idea",
+  "app": "web",
+  "dataGB": 0.1,
+  "users": 50,
+  "lifetimeMonths": 0.25,
+  "quality": 15,
+  "teamSize": 1,
+  "architecture": "thin",
+  "cloud": "local"
+}

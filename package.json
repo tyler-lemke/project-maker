@@ -1,0 +1,70 @@
+{
+  "name": "project-maker",
+  "version": "0.2.0",
+  "description": "An opinionated terminal workbench that turns project constraints into working starters.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "project-maker": "dist/cli/main.js",
+    "pmake": "dist/cli/main.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "catalog",
+    "README.md",
+    "docs/PLAN.md",
+    "docs/CONTRACTS.md",
+    "docs/VALIDATION.md",
+    "docs/validation-results.json",
+    "LICENSE",
+    "docs/SETUP.md",
+    "docs/UPGRADES.md",
+    "docs/ROADMAP.md",
+    "docs/setup-validation-results.json",
+    "docs/terminal-validation-results.json"
+  ],
+  "scripts": {
+    "dev": "node --import tsx src/cli/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write src tests scripts docs catalog README.md AGENTS.md package.json tsconfig.json tsconfig.build.json eslint.config.js vitest.config.ts",
+    "format:check": "prettier --check src tests scripts docs catalog README.md AGENTS.md package.json tsconfig.json tsconfig.build.json eslint.config.js vitest.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build",
+    "verify:starters": "node --import tsx scripts/verify-starters.ts",
+    "verify:package": "npm run build && node --import tsx scripts/verify-package.ts",
+    "verify:terminal": "node --import tsx scripts/verify-terminal.ts",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "commander": "14.0.3",
+    "ink": "6.8.0",
+    "react": "19.2.3",
+    "semver": "7.8.5",
+    "zod": "4.4.3",
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.13.3",
+    "@types/react": "19.2.17",
+    "eslint": "10.10.0",
+    "prettier": "3.9.6",
+    "tsx": "4.23.1",
+    "typescript-eslint": "8.70.0",
+    "vite": "7.3.6",
+    "vitest": "4.1.11"
+  }
+}

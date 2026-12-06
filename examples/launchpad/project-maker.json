@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": "0.1.0",
+  "profile": {
+    "name": "launchpad",
+    "app": "web",
+    "dataGB": 0.1,
+    "users": 50,
+    "lifetimeMonths": 0.25,
+    "quality": 65,
+    "teamSize": 1,
+    "architecture": "auto",
+    "cloud": "local"
+  },
+  "catalog": {
+    "id": "pragmatic-typescript",
+    "revision": "2026-10-03",
+    "digest": "a2f37cc018070b9cdcbe49deb7b016bf4582a80e85104df5dbd82baf5bd39396"
+  },
+  "recipe": "web-thin",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 42,
+      "sha256": "b78625b0984299be9fdbc4ff3195b4bb4e8c14ca2e378d839f2acffcc8926364"
+    },
+    {
+      "path": ".editorconfig",
+      "bytes": 114,
+      "sha256": "b4692154115743afb12a1b9eb45bbebfbbb170109c0c7bbed4019f8024e1210a"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 262,
+      "sha256": "89c551dea221214e7c662e225e428d17d12fa25b6f007354139eabb7d6279e7e"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 64,
+      "sha256": "a6c3604c832bc9a5ad5926ae83347066981c6769550414485d4beaae81b8ede7"
+    },
+    {
+      "path": ".prettierignore",
+      "bytes": 70,
+      "sha256": "4ffdfd8c4c955d8a71e6cda2b444fe9876b386ba9e54ae3767f68e451ac85c43"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 172,
+      "sha256": "a27999afe9b4b5b3f4f793598d913962c6417106fea7ffadd84fe4278e08f84c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2110,
+      "sha256": "896e8825c4a7ba06a8d845fdc12a09a735d3acb3f0d069a81da53769b7ba824e"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 1195,
+      "sha256": "adb59676971fc6359d7feeefc3e52e1008a2a37124d52cc986261d06071e8f6a"
+    },
+    {
+      "path": "eslint.config.js",
+      "bytes": 513,
+      "sha256": "1981d43f2666028008f8fc801f5bc59480ca11c0e5f4d48ecee5b05997ce8240"
+    },
+    {
+      "path": "index.html",
+      "bytes": 375,
+      "sha256": "d7861e5eb0138ee49f8b1fada7b2ce7d6457fbafe24f6fb37a1af9ebb62dae43"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1083,
+      "sha256": "b445cb201df59bab34edc0ad620a0d8f0eda241d85fb08fb8d98e6cc276bc817"
+    },
+    {
+      "path": "scripts/run.mjs",
+      "bytes": 1217,
+      "sha256": "6fa5939c606f6af04a44c0189987ead4e018e40ea712d70d572a798069f50710"
+    },
+    {
+      "path": "server/app.ts",
+      "bytes": 639,
+      "sha256": "718778b7d35048d918f2253cc646c719dd2cba7d52ca004df295610f9a7edead"
+    },
+    {
+      "path": "server/errors.ts",
+      "bytes": 478,
+      "sha256": "b5dcb1cad8643969953615b2de59c5ab1ff9034fe56102f7ad40b0c67cec780a"
+    },
+    {
+      "path": "server/host.ts",
+      "bytes": 734,
+      "sha256": "a61efb2fa5671eb21841c129c31390ffba0ef34ff7ec7e0e085c1ba37318cc70"
+    },
+    {
+      "path": "server/infrastructure/database.ts",
+      "bytes": 2507,
+      "sha256": "237a1f706ee30a838a15d48e5fcd86a08555b588b7112e949b533ca2756e7430"
+    },
+    {
+      "path": "server/main.ts",
+      "bytes": 113,
+      "sha256": "74240b63e69652f7a6bd9736791eedaa7e4f14c8296cc7c871c08c57143db84d"
+    },
+    {
+      "path": "server/repository.ts",
+      "bytes": 1962,
+      "sha256": "d785d276ec938513b25fedad422e4260d8c6e19f9727aba8e8d75363e8c06606"
+    },
+    {
+      "path": "server/routes.ts",
+      "bytes": 1516,
+      "sha256": "aec08a8543ec8e64a5255f23c311aa9e604cd4e6dd6aa78c5271a2a0883b3d9c"
+    },
+    {
+      "path": "server/static.ts",
+      "bytes": 1424,
+      "sha256": "9a63eed8c1c7cb328950bf633edeec15ce4a71fbe7a2fab6ee474761ad043472"
+    },
+    {
+      "path": "shared/tasks.ts",
+      "bytes": 1105,
+      "sha256": "0056f398b48fb68ec66487ffa780ec472f6b39280a2b28c89dc9521858460913"
+    },
+    {
+      "path": "src/App.tsx",
+      "bytes": 5377,
+      "sha256": "edaedd377e3a7d5e3ae9d4b2b29686bda95b11aff3e7e911a8ae459bd9f3d04a"
+    },
+    {
+      "path": "src/main.tsx",
+      "bytes": 300,
+      "sha256": "0f0ac9e4ef9f76361b333580f1c227378a455e04dc78a75a83b82c5e9fe88127"
+    },
+    {
+      "path": "src/storage.ts",
+      "bytes": 1067,
+      "sha256": "4b6d5aa01c4996686253a32b1671a644c729be83332d00b531f8b0428828f316"
+    },
+    {
+      "path": "src/styles.css",
+      "bytes": 7237,
+      "sha256": "76f5d3a014275032275082be3c06922a650b64231f1c2427a9458d85f95989e9"
+    },
+    {
+      "path": "tests/http.test.ts",
+      "bytes": 1507,
+      "sha256": "82f3f170d56984bccb0efcbea9bced6e99aee0db9d601aed4a2f92ee5bbd7f4f"
+    },
+    {
+      "path": "tests/repository.test.ts",
+      "bytes": 1029,
+      "sha256": "7c5c35af51f76bb5d49ee23425285229bbfb5b8477043118ab5ba82cd9c35ada"
+    },
+    {
+      "path": "tests/tasks.test.ts",
+      "bytes": 1329,
+      "sha256": "b36cf10d8c1167cd8869456cb47b3453f76b254aa25d0ee5da0704b437ac8801"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 560,
+      "sha256": "c485c2a4c13fb9b46276f71a511a82d9323f224de31089aa06d38191a2a105f7"
+    },
+    {
+      "path": "tsconfig.server.json",
+      "bytes": 425,
+      "sha256": "68ee1fc2f0cae2a18ea01cf80af35f00da12e8b7af128e8899108540fc7c1b85"
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 238,
+      "sha256": "3be1650c16eec2c78977081a35ae8b477661c4a2f5317f57417767c62f3681ee"
+    },
+    {
+      "path": "vitest.config.ts",
+      "bytes": 255,
+      "sha256": "6f880a74520cf628d3d141e7788b2bd4b8cfe3e1e67444a189383159deb6cff6"
+    }
+  ]
+}

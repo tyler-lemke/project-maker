@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.expo/
+coverage/
+data/
+.env
+*.db*
+.DS_Store

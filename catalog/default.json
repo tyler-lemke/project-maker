@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "id": "pragmatic-typescript",
+  "title": "Pragmatic TypeScript",
+  "revision": "2026-10-03",
+  "description": "Portable TypeScript starters with measured complexity and explicit upgrade paths.",
+  "defaultProfile": {
+    "name": "my-app",
+    "app": "web",
+    "dataGB": 10,
+    "users": 1000,
+    "lifetimeMonths": 12,
+    "quality": 65,
+    "teamSize": 2,
+    "architecture": "auto",
+    "cloud": "auto"
+  },
+  "defaults": {
+    "hosting": "local",
+    "topology": "thin",
+    "storage": "sqlite"
+  },
+  "qualityTiers": [
+    {
+      "id": "prototype",
+      "min": 0
+    },
+    {
+      "id": "balanced",
+      "min": 25
+    },
+    {
+      "id": "production",
+      "min": 50
+    },
+    {
+      "id": "rigorous",
+      "min": 80
+    }
+  ],
+  "versions": {
+    "typescript": "5.9.3",
+    "tsx": "4.23.1",
+    "vitest": "4.1.11",
+    "coverage": "4.1.11",
+    "eslint": "10.10.0",
+    "eslintJs": "10.0.1",
+    "typescriptEslint": "8.70.0",
+    "prettier": "3.9.6",
+    "nodeTypes": "24.13.3",
+    "reactTypes": "19.2.17",
+    "reactDomTypes": "19.2.3",
+    "react": "19.2.3",
+    "reactDom": "19.2.3",
+    "vite": "7.3.6",
+    "viteReact": "5.0.2",
+    "fastify": "5.10.0",
+    "pg": "8.23.1",
+    "expo": "57.0.7",
+    "reactNative": "0.86.0",
+    "reactNativeWeb": "0.21.2",
+    "expoFileSystem": "57.0.1",
+    "safeArea": "5.7.0",
+    "commander": "14.0.3",
+    "wxt": "0.21.5",
+    "valibot": "1.6.0",
+    "tauriCli": "2.13.0",
+    "tauriApi": "2.13.0",
+    "rust": "1.100.1",
+    "tauri": "2.13.0",
+    "tauriBuild": "2.8.0",
+    "serde": "1.0.229",
+    "serdeJson": "1.0.154"
+  },
+  "rules": [
+    {
+      "id": "durable-hosting",
+      "category": "hosting",
+      "when": [
+        {
+          "field": "lifetimeMonths",
+          "op": "gte",
+          "value": 6
+        },
+        {
+          "field": "app",
+          "op": "in",
+          "value": ["web", "api"]
+        }
+      ],
+      "value": "managed",
+      "reason": "A maintained application benefits from managed hosting and an explicit backup owner.",
+      "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+    },
+    {
+      "id": "durable-boundaries",
+      "category": "topology",
+      "when": [
+        {
+          "field": "lifetimeMonths",
+          "op": "gte",
+          "value": 24
+        }
+      ],
+      "value": "modular",
+      "reason": "A multi-year project benefits from domain boundaries that make changes and future extraction easier.",
+      "source": "https://fastify.dev/docs/latest/Reference/Encapsulation/"
+    },
+    {
+      "id": "team-boundaries",
+      "category": "topology",
+      "when": [
+        {
+          "field": "teamSize",
+          "op": "gte",
+          "value": 5
+        }
+      ],
+      "value": "modular",
+      "reason": "A larger team benefits from independently understandable modules while sharing one deployment.",
+      "source": "https://fastify.dev/docs/latest/Reference/Encapsulation/"
+    },
+    {
+      "id": "data-boundaries",
+      "category": "topology",
+      "when": [
+        {
+          "field": "dataGB",
+          "op": "gte",
+          "value": 100
+        }
+      ],
+      "value": "modular",
+      "reason": "Keep data access behind a repository boundary so indexing and persistence can evolve separately from routes.",
+      "source": "https://node-postgres.com/features/queries"
+    },
+    {
+      "id": "shared-hosting-storage",
+      "category": "storage",
+      "when": [
+        {
+          "field": "hosting",
+          "op": "in",
+          "value": ["managed", "aws"]
+        }
+      ],
+      "value": "postgres",
+      "reason": "Managed PostgreSQL separates durable data from replaceable application containers; SQLite stays available for local development.",
+      "source": "https://www.postgresql.org/docs/current/backup.html"
+    },
+    {
+      "id": "larger-dataset",
+      "category": "storage",
+      "when": [
+        {
+          "field": "dataGB",
+          "op": "gte",
+          "value": 20
+        }
+      ],
+      "value": "postgres",
+      "reason": "This catalog prefers PostgreSQL for a growing dataset, with query plans and backup tooling. This is a policy preference, not a SQLite capacity limit.",
+      "source": "https://www.postgresql.org/docs/current/using-explain.html"
+    },
+    {
+      "id": "growing-audience",
+      "category": "storage",
+      "when": [
+        {
+          "field": "users",
+          "op": "gte",
+          "value": 10000
+        }
+      ],
+      "value": "postgres",
+      "reason": "Prefer a shared database for an expanding audience; load-test the actual workload before increasing replicas.",
+      "source": "https://node-postgres.com/guides/pool-sizing"
+    },
+    {
+      "id": "durable-storage",
+      "category": "storage",
+      "when": [
+        {
+          "field": "lifetimeMonths",
+          "op": "gte",
+          "value": 24
+        }
+      ],
+      "value": "postgres",
+      "reason": "A long maintenance horizon merits explicit migrations, backups and a portable relational database.",
+      "source": "https://www.postgresql.org/docs/current/backup.html"
+    },
+    {
+      "id": "static-distribution",
+      "category": "hosting",
+      "when": [
+        {
+          "field": "app",
+          "op": "eq",
+          "value": "static"
+        },
+        {
+          "field": "lifetimeMonths",
+          "op": "gte",
+          "value": 6
+        }
+      ],
+      "value": "managed",
+      "reason": "Use a CDN to distribute static browser assets without maintaining an application server.",
+      "source": "https://vite.dev/guide/static-deploy"
+    },
+    {
+      "id": "mobile-distribution",
+      "category": "hosting",
+      "when": [
+        {
+          "field": "app",
+          "op": "eq",
+          "value": "mobile"
+        },
+        {
+          "field": "lifetimeMonths",
+          "op": "gte",
+          "value": 6
+        }
+      ],
+      "value": "managed",
+      "reason": "Use Expo development builds and EAS for durable mobile distribution.",
+      "source": "https://docs.expo.dev/build/introduction/"
+    },
+    {
+      "id": "cli-distribution",
+      "category": "hosting",
+      "when": [
+        {
+          "field": "app",
+          "op": "eq",
+          "value": "cli"
+        },
+        {
+          "field": "lifetimeMonths",
+          "op": "gte",
+          "value": 6
+        }
+      ],
+      "value": "managed",
+      "reason": "Distribute a maintained CLI as a versioned npm package.",
+      "source": "https://docs.npmjs.com/packages-and-modules/contributing-packages-to-the-registry"
+    },
+    {
+      "id": "extension-distribution",
+      "category": "hosting",
+      "when": [
+        {
+          "field": "app",
+          "op": "eq",
+          "value": "extension"
+        },
+        {
+          "field": "lifetimeMonths",
+          "op": "gte",
+          "value": 6
+        }
+      ],
+      "value": "managed",
+      "reason": "A maintained extension is distributed through the Chrome, Edge and Firefox stores, which handle review, signing and automatic updates.",
+      "source": "https://wxt.dev/guide/essentials/publishing.html"
+    },
+    {
+      "id": "desktop-distribution",
+      "category": "hosting",
+      "when": [
+        {
+          "field": "app",
+          "op": "eq",
+          "value": "desktop"
+        },
+        {
+          "field": "lifetimeMonths",
+          "op": "gte",
+          "value": 6
+        }
+      ],
+      "value": "managed",
+      "reason": "A maintained desktop app needs signed and notarized installers and a signed update channel; the Tauri bundler and updater provide both.",
+      "source": "https://v2.tauri.app/distribute/"
+    }
+  ],
+  "presets": [
+    {
+      "id": "weekend",
+      "title": "Weekend experiment",
+      "description": "One week, a small audience, minimal tools.",
+      "profile": {
+        "app": "web",
+        "dataGB": 0.1,
+        "users": 50,
+        "lifetimeMonths": 0.25,
+        "quality": 15,
+        "teamSize": 1,
+        "cloud": "local"
+      }
+    },
+    {
+      "id": "startup",
+      "title": "Your next product",
+      "description": "A durable full-stack app with room to grow.",
+      "profile": {
+        "app": "web",
+        "dataGB": 50,
+        "users": 10000,
+        "lifetimeMonths": 36,
+        "quality": 70,
+        "teamSize": 4
+      }
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile companion",
+      "description": "Expo, device persistence, a polished development loop.",
+      "profile": {
+        "app": "mobile",
+        "dataGB": 1,
+        "users": 1000,
+        "lifetimeMonths": 12,
+        "quality": 65,
+        "teamSize": 2
+      }
+    },
+    {
+      "id": "extension",
+      "title": "Browser extension",
+      "description": "WXT, least-privilege manifests, validated messaging, one codebase for Chrome, Edge and Firefox.",
+      "profile": {
+        "app": "extension",
+        "dataGB": 0.1,
+        "users": 1000,
+        "lifetimeMonths": 12,
+        "quality": 65,
+        "teamSize": 2
+      }
+    },
+    {
+      "id": "desktop",
+      "title": "Desktop app",
+      "description": "Tauri 2 shell, a UI-free Rust core and a typed frontend for macOS, Windows and Linux.",
+      "profile": {
+        "app": "desktop",
+        "dataGB": 0.1,
+        "users": 1000,
+        "lifetimeMonths": 24,
+        "quality": 70,
+        "teamSize": 3
+      }
+    },
+    {
+      "id": "platform",
+      "title": "Service platform",
+      "description": "Explicit service ownership for an experienced team.",
+      "profile": {
+        "app": "api",
+        "dataGB": 500,
+        "users": 100000,
+        "lifetimeMonths": 120,
+        "quality": 90,
+        "teamSize": 20,
+        "architecture": "microservices",
+        "cloud": "aws"
+      }
+    },
+    {
+      "id": "library",
+      "title": "Long-lived CLI",
+      "description": "A small, thoroughly checked tool with a stable interface.",
+      "profile": {
+        "app": "cli",
+        "dataGB": 0.1,
+        "users": 1000,
+        "lifetimeMonths": 120,
+        "quality": 90,
+        "teamSize": 1
+      }
+    }
+  ]
+}
